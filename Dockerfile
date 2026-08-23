@@ -1,29 +1,39 @@
-# Stage 1: Build production static assets
+# ==========================================
+# Stage 1: Build React/Vite application
+# ==========================================
 FROM node:20-alpine AS build
 
 WORKDIR /app
 
-# Copy package definitions first for optimal layer caching
+# Vite environment variable passed during Docker build
+ARG VITE_API_URL
+ENV VITE_API_URL=$VITE_API_URL
+
+# Copy package files first
 COPY package.json package-lock.json ./
 
-# Install dependencies using npm install to handle transitive lockfile entries
+# Install dependencies
 RUN npm install
 
-# Copy application source code
+# Copy source code
 COPY . .
 
-# Run production build
+# Build React/Vite application
 RUN npm run build
 
-# Stage 2: Serve production assets with Nginx
+
+# ==========================================
+# Stage 2: Nginx production server
+# ==========================================
 FROM nginx:alpine
 
-# Copy custom Nginx configuration for SPA routing
+# Custom Nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copy built static assets from build stage
+# Copy production frontend
 COPY --from=build /app/dist /usr/share/nginx/html
 
+# Nginx listens on port 80
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
