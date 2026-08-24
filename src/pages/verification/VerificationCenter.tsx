@@ -7,7 +7,7 @@ import {
   UserCheck,
   ScanSearch,
   Brain,
-  GraduationCap,
+  Landmark,
   Briefcase,
   Wallet,
   Scale,
@@ -36,7 +36,7 @@ const verificationGroups = [
   {
     title: "Background Checks",
     items: [
-      { name: "Education Verification", icon: GraduationCap, path: "/verification/education" },
+      { name: "Bank Statement Verification", icon: Landmark, path: "/verification/bank-statement" },
       { name: "Employment Verification", icon: Briefcase, path: "/verification/employment" },
       { name: "Salary Slip Verification", icon: Wallet, path: "/verification/salary-slip" },
       { name: "Credit Bureau Check", icon: CreditCard, path: "/verification/credit-bureau" },

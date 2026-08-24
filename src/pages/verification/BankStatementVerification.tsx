@@ -52,7 +52,7 @@ function BankStatementVerification() {
 
       bankName: candidate.bank_name || "Not Provided",
 
-      status: candidate.status || "PENDING",
+      status: candidate.status || candidate.bank_statement_status || candidate.bank_status || "PENDING_REVIEW",
     }),
   );
 

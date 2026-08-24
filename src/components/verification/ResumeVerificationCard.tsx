@@ -1,94 +1,57 @@
+import RiskBadge from "./RiskBadge";
+
 type Props = {
-
   decisionValue?: string;
-
-  onViewResume: () => void;
-
-  onDecisionChange: (
-    value:string
-  )=>void;
-
+  riskLevel?: string;
+  onViewResult: () => void;
+  onDecisionChange: (value: string) => void;
+  onReverify: () => void;
 };
 
-
 function ResumeVerificationCard({
+  decisionValue,
+  riskLevel = "LOW",
+  onViewResult,
+  onDecisionChange,
+  onReverify,
+}: Props) {
+  return (
+    <div className="flex items-center gap-2 flex-wrap">
+      {/* View Result Button */}
+      <button
+        onClick={onViewResult}
+        className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 transition"
+      >
+        View Result
+      </button>
 
-decisionValue,
+      {/* Risk Badge */}
+      <RiskBadge riskLevel={riskLevel} verificationStatus="Verified" />
 
-onViewResume,
+      {/* Decision Dropdown */}
+      <select
+        value={decisionValue || ""}
+        onChange={(e) => onDecisionChange(e.target.value)}
+        className="border rounded-xl px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      >
+        <option value="" disabled>
+          Decision
+        </option>
+        <option value="Verified">Verified</option>
+        <option value="Not Verified">Not Verified</option>
+        <option value="Fraud">Fraud</option>
+        <option value="Rejected">Rejected</option>
+      </select>
 
-onDecisionChange
-
-}:Props){
-
-
-return(
-
-<div className="flex items-center gap-2">
-
-
-<button
-
-onClick={onViewResume}
-
-className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700"
-
->
-
-View Resume
-
-</button>
-
-
-
-<select
-
-value={decisionValue||""}
-
-onChange={(e)=>onDecisionChange(e.target.value)}
-
-className="border rounded-xl px-3 py-2 text-xs"
-
->
-
-{/* <option value="" disabled hidden>
-   Decision
-</option> */}
-
-<option value="Verified">
-
-Verified
-
-</option>
-
-<option value="Not Verified">
-
-Not Verified
-
-</option>
-
-<option value="Fraud">
-
-Fraud
-
-</option>
-
-<option value="Rejected">
-
-Rejected
-
-</option>
-
-
-</select>
-
-
-</div>
-
-);
-
-
+      {/* Reverify Button */}
+      <button
+        onClick={onReverify}
+        className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 transition"
+      >
+        Reverify
+      </button>
+    </div>
+  );
 }
-
 
 export default ResumeVerificationCard;

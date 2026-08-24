@@ -1511,18 +1511,32 @@ function CandidateVerificationCenter() {
         verificationModules[moduleName as keyof typeof verificationModules]
           ?.type === "resume"
       ) {
-        const response = await parseResume(Number(id));
-
-        if (response.status === "error") {
-          alert(response.message || "Resume parsing failed");
+        if (!resumeDocumentId) {
+          alert("Resume document not found for this candidate.");
           return;
         }
 
+        // 1. Open uploaded resume PDF in SAME window
+        setResumeUrl(`${API_URL}/documents/${resumeDocumentId}/view`);
+        setShowResumeViewer(true);
+
+        // 2. Set decision & status so card displays 4 decision controls
         resultStatus = "Verified";
         setDecisionStatus((prev) => ({
           ...prev,
-          "Resume Parsing": "Verified",
+          "Resume Parsing": prev["Resume Parsing"] || "Verified",
         }));
+        setModuleStatuses((prev) => ({
+          ...prev,
+          "Resume Parsing": prev["Resume Parsing"] || "Verified",
+        }));
+
+        // 3. Initiate background parsing
+        try {
+          await parseResume(Number(id));
+        } catch (err) {
+          console.log("Resume background parsing triggered:", err);
+        }
       } else if (
         verificationModules[moduleName as keyof typeof verificationModules]
           ?.type === "ocr"
@@ -4032,15 +4046,17 @@ function CandidateVerificationCenter() {
                               decisionValue={
                                 decisionStatus["Resume Parsing"] || ""
                               }
-                              onViewResume={() => {
+                              riskLevel={riskLevels["Resume Parsing"] || "LOW"}
+                              onViewResult={() => {
                                 if (!resumeDocumentId) {
-                                  alert("Resume not found");
+                                  alert("Resume document not found for this candidate.");
                                   return;
                                 }
-                                setResumeUrl(
-                                  `${API_URL}/documents/${resumeDocumentId}/view`,
-                                );
+                                setResumeUrl(`${API_URL}/documents/${resumeDocumentId}/view`);
                                 setShowResumeViewer(true);
+                              }}
+                              onReverify={() => {
+                                handleVerify("Resume Parsing");
                               }}
                               onDecisionChange={async (decision) => {
                                 try {
