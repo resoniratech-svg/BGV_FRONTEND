@@ -422,6 +422,7 @@ function CandidatePortal() {
       setSavingEmploymentConsent(true);
 
       const consentResponse = await saveCandidateConsent(
+        secureToken!,
         candidate.id,
         candidate.bgv_id,
         "EMPLOYMENT",
@@ -442,6 +443,7 @@ function CandidatePortal() {
       setSavingCreditBureauConsent(true);
 
       const creditBureauConsentResponse = await saveCandidateConsent(
+        secureToken!,
         candidate.id,
         candidate.bgv_id,
         "CREDIT_BUREAU",
@@ -466,6 +468,7 @@ function CandidatePortal() {
       setSavingCourtRecordConsent(true);
 
       const courtRecordConsentResponse = await saveCandidateConsent(
+        secureToken!,
         candidate.id,
         candidate.bgv_id,
         "CCRV",
@@ -488,6 +491,7 @@ function CandidatePortal() {
         setSavingBankStatementConsent(true);
 
         const bankStatementConsentResponse = await saveCandidateConsent(
+          secureToken!,
           candidate.id,
           candidate.bgv_id,
           "BANK_STATEMENT_ANALYZER",
@@ -515,10 +519,13 @@ function CandidatePortal() {
       console.log("SUBMIT DOCUMENTS RESPONSE:", response);
 
       if (response?.status === "success") {
-        await updateCandidateStatusApi(Number(candidate.candidate_id || candidate.id), {
-          status: "DOCUMENTS_UPLOADED",
-          progress: 40,
-        });
+        await updateCandidateStatusApi(
+          Number(candidate.candidate_id || candidate.id),
+          {
+            status: "DOCUMENTS_UPLOADED",
+            progress: 40,
+          },
+        );
 
         setSuccess(true);
       }
