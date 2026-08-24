@@ -423,8 +423,6 @@ function CandidatePortal() {
 
       const consentResponse = await saveCandidateConsent(
         secureToken!,
-        candidate.id,
-        candidate.bgv_id,
         "EMPLOYMENT",
         "I give my consent to verify my employment history and employment records for the purpose of background verification.",
       );
@@ -444,8 +442,6 @@ function CandidatePortal() {
 
       const creditBureauConsentResponse = await saveCandidateConsent(
         secureToken!,
-        candidate.id,
-        candidate.bgv_id,
         "CREDIT_BUREAU",
         "I give my consent to obtain, access, and verify my credit information and credit bureau records for the purpose of background verification.",
       );
@@ -469,8 +465,6 @@ function CandidatePortal() {
 
       const courtRecordConsentResponse = await saveCandidateConsent(
         secureToken!,
-        candidate.id,
-        candidate.bgv_id,
         "CCRV",
         "I give my consent to search, access, and verify court and criminal record information for the purpose of background verification.",
       );
@@ -492,8 +486,6 @@ function CandidatePortal() {
 
         const bankStatementConsentResponse = await saveCandidateConsent(
           secureToken!,
-          candidate.id,
-          candidate.bgv_id,
           "BANK_STATEMENT_ANALYZER",
           "I give my consent to access, process, and analyze my bank statement for the purpose of background verification.",
         );
