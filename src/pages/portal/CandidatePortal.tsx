@@ -76,7 +76,8 @@ function CandidatePortal() {
         if (candidateId) {
           try {
             const aadhaarRes = await getAadhaarResult(Number(candidateId));
-            const resData = aadhaarRes?.data?.data || aadhaarRes?.data || aadhaarRes;
+            const resData =
+              aadhaarRes?.data?.data || aadhaarRes?.data || aadhaarRes;
             if (
               aadhaarRes?.success ||
               resData?.verification_status === "VERIFIED" ||
@@ -241,6 +242,9 @@ function CandidatePortal() {
         apiKey: GRIDLINES_API_KEY,
 
         environment: GRIDLINES_ENV,
+        settings: {
+          expiryTimeInSeconds: 1800,
+        },
 
         onSuccess: async (data: any) => {
           console.log("========== GRIDLINES SUCCESS ==========");
@@ -612,16 +616,22 @@ function CandidatePortal() {
           {/* Candidate Instructions */}
           <div className="mt-4 p-4 bg-indigo-50/70 border border-indigo-100 rounded-2xl text-xs text-indigo-950 space-y-2">
             <p className="font-semibold text-indigo-900">
-              ⏱️ Complete your Aadhaar verification within 5 minutes. The verification link will expire after 5 minutes.
+              ⏱️ Complete your Aadhaar verification within 30 minutes. The
+              verification link will expire after 30 minutes.
             </p>
             <p>
-              📱 <strong>On mobile:</strong> Tap <strong>Start Verification</strong> and complete the verification through the Aadhaar app when prompted.
+              📱 <strong>On mobile:</strong> Tap{" "}
+              <strong>Start Verification</strong> and complete the verification
+              through the Aadhaar app when prompted.
             </p>
             <p>
-              💻 <strong>On laptop/desktop:</strong> Scan the QR code using the Aadhaar app scanner on your mobile phone to continue the verification.
+              💻 <strong>On laptop/desktop:</strong> Scan the QR code using the
+              Aadhaar app scanner on your mobile phone to continue the
+              verification.
             </p>
             <p className="text-gray-600 pt-1.5 border-t border-indigo-100/80">
-              📋 After completing Aadhaar verification, upload all required documents and complete the required consent steps below.
+              📋 After completing Aadhaar verification, upload all required
+              documents and complete the required consent steps below.
             </p>
           </div>
 
