@@ -242,6 +242,9 @@ function CandidatePortal() {
         apiKey: GRIDLINES_API_KEY,
 
         environment: GRIDLINES_ENV,
+        redirectUrl: window.location.href,
+        redirect_url: window.location.href,
+        returnUrl: window.location.href,
         settings: {
           expiryTimeInSeconds: 1800,
         },
