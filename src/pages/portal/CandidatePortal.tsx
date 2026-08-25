@@ -10,7 +10,7 @@ import {
 } from "../../api/candidateApi";
 import { saveCandidateConsent } from "../../api/consentApi";
 // import { createAadhaarSession, fetchAadhaarResult } from "../../api/aadhaarApi";
-import { saveAadhaarResult } from "../../api/aadhaarApi";
+import { saveAadhaarResult, getAadhaarResult } from "../../api/aadhaarApi";
 import { saveBankStatementDetails } from "../../api/bankStatementApi";
 declare global {
   interface Window {
@@ -66,7 +66,28 @@ function CandidatePortal() {
           return;
         }
         console.log(response.data);
-        setCandidate(response.data);
+        const candData = response.data;
+        setCandidate(candData);
+
+        // =========================================================
+        // RESTORE SAVED AADHAAR VERIFICATION STATUS FROM BACKEND
+        // =========================================================
+        const candidateId = candData?.candidate_id || candData?.id;
+        if (candidateId) {
+          try {
+            const aadhaarRes = await getAadhaarResult(Number(candidateId));
+            const resData = aadhaarRes?.data?.data || aadhaarRes?.data || aadhaarRes;
+            if (
+              aadhaarRes?.success ||
+              resData?.verification_status === "VERIFIED" ||
+              !!resData?.resident_name
+            ) {
+              setAadhaarStatus("SUCCESS");
+            }
+          } catch (err) {
+            console.log("No saved Aadhaar result found on load:", err);
+          }
+        }
       } catch (error) {
         console.error(error);
         alert("Invalid or expired link");
@@ -584,11 +605,27 @@ function CandidatePortal() {
         <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm">
           <h3 className="font-bold text-lg">Aadhaar Verification</h3>
 
-          <p className="text-sm text-gray-500 mt-2">
+          <p className="text-sm text-gray-500 mt-1">
             Complete your Aadhaar verification securely.
           </p>
 
-          <div className="mt-4 flex items-center justify-between">
+          {/* Candidate Instructions */}
+          <div className="mt-4 p-4 bg-indigo-50/70 border border-indigo-100 rounded-2xl text-xs text-indigo-950 space-y-2">
+            <p className="font-semibold text-indigo-900">
+              ⏱️ Complete your Aadhaar verification within 5 minutes. The verification link will expire after 5 minutes.
+            </p>
+            <p>
+              📱 <strong>On mobile:</strong> Tap <strong>Start Verification</strong> and complete the verification through the Aadhaar app when prompted.
+            </p>
+            <p>
+              💻 <strong>On laptop/desktop:</strong> Scan the QR code using the Aadhaar app scanner on your mobile phone to continue the verification.
+            </p>
+            <p className="text-gray-600 pt-1.5 border-t border-indigo-100/80">
+              📋 After completing Aadhaar verification, upload all required documents and complete the required consent steps below.
+            </p>
+          </div>
+
+          <div className="mt-5 flex items-center justify-between">
             <span
               className={`px-4 py-2 rounded-full text-sm font-medium ${
                 aadhaarStatus === "SUCCESS"
@@ -602,7 +639,7 @@ function CandidatePortal() {
               }`}
             >
               {aadhaarStatus === "SUCCESS"
-                ? "Completed"
+                ? "Verification Successful"
                 : aadhaarStatus === "INITIALIZING"
                   ? "Initializing..."
                   : aadhaarStatus === "VERIFYING"
